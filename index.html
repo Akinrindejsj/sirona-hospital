@@ -1,0 +1,453 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Sirona Hospital | Healing shouldn't feel cold.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sb:   '#004b98',
+            sg:   '#1e8449',
+            st:   '#008ba3',
+            sl:   '#00a859',
+            dark: '#0d1f2d',
+            cream:'#f4f8fb',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace'],
+          },
+          boxShadow: {
+            brutal:    '4px 4px 0px 0px #0d1f2d',
+            'brutal-lg': '6px 6px 0px 0px #0d1f2d',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color:#eef4fb; color:#0d1f2d; }
+    .brutal-border { border:2px solid #0d1f2d; }
+    .wm  { font-weight:800; letter-spacing:-.05em; line-height:.88; text-transform:uppercase; -webkit-text-stroke:2px #0d1f2d; }
+    .wm-1{ color:#00a859; text-shadow:6px 6px 0 #0d1f2d; }
+    .wm-2{ color:#008ba3; text-shadow:6px 6px 0 #0d1f2d; }
+    .blob{ position:absolute; z-index:-1; border-radius:50%; filter:blur(70px); }
+    #appt-modal{ display:none; }
+    #appt-modal.open{ display:flex; }
+    .form-field:focus{ outline:none; border-color:#004b98; box-shadow:3px 3px 0 #004b98; }
+    .btn-brutal:hover{ transform:translate(2px,2px); box-shadow:none; }
+    ::-webkit-scrollbar{ width:6px; }
+    ::-webkit-scrollbar-thumb{ background:#008ba3; border-radius:999px; }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <!-- blobs -->
+  <div class="blob w-96 h-96 -top-20 -left-32 opacity-20" style="background:#008ba3"></div>
+  <div class="blob w-80 h-80 top-1/2 -right-20 opacity-15" style="background:#004b98"></div>
+  <div class="blob w-64 h-64 bottom-40 left-1/3 opacity-15" style="background:#00a859"></div>
+
+  <!-- NAV -->
+  <nav class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-white brutal-border shadow-brutal rounded-2xl px-6 py-4 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <img src="images/sironaLogo.png" alt="Sirona Hospital Logo" class="h-10 w-auto object-contain"
+             onerror="this.style.display='none';document.getElementById('fw').style.display='block'"/>
+        <span id="fw" class="font-extrabold text-2xl tracking-tighter hidden" style="color:#004b98">SIRONA.</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 font-bold uppercase text-sm tracking-wide">
+        <a href="#doctors"    class="hover:underline underline-offset-4">Our Doctors</a>
+        <a href="#facilities" class="hover:underline underline-offset-4">Facilities</a>
+        <a href="#book"       class="hover:underline underline-offset-4">Book Visit</a>
+      </div>
+      <button onclick="openModal()"
+        class="text-white brutal-border shadow-brutal rounded-xl px-5 py-2 text-xs font-bold uppercase btn-brutal transition-all shrink-0"
+        style="background:#004b98">Book Appointment</button>
+      <button onclick="document.getElementById('mob').classList.toggle('hidden')"
+        class="md:hidden p-2 brutal-border rounded-lg" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mob" class="hidden md:hidden bg-white brutal-border shadow-brutal mt-2 rounded-xl px-6 py-4 flex flex-col gap-4 font-bold uppercase text-sm">
+      <a href="#doctors"    class="hover:underline">Our Doctors</a>
+      <a href="#facilities" class="hover:underline">Facilities</a>
+      <a href="#book"       class="hover:underline">Book Visit</a>
+      <button onclick="openModal()" class="text-white rounded-xl px-4 py-2 text-xs w-full" style="background:#004b98">Book Appointment</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="max-w-7xl mx-auto px-4 pt-10 pb-20 text-center relative">
+    <h1 class="wm text-7xl sm:text-9xl md:text-[148px] flex flex-col mb-4">
+      <span class="wm-1">SIRONA</span>
+      <span class="wm-2 -mt-6 md:-mt-14">HOSPITAL</span>
+    </h1>
+    <div class="inline-block brutal-border shadow-brutal rounded-full px-8 py-4 -rotate-2 -mt-4 md:-mt-6" style="background:#00a859">
+      <span class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white">Healing shouldn't feel cold.</span>
+    </div>
+    <div class="mt-12 flex flex-wrap justify-center gap-4">
+      <div class="bg-white brutal-border shadow-brutal rounded-2xl px-6 py-4 text-center">
+        <div class="text-3xl font-extrabold" style="color:#004b98">4.9★</div>
+        <div class="text-xs font-mono uppercase text-gray-500 mt-1">49 Reviews</div>
+      </div>
+      <div class="bg-white brutal-border shadow-brutal rounded-2xl px-6 py-4 text-center">
+        <div class="text-3xl font-extrabold" style="color:#1e8449">24/7</div>
+        <div class="text-xs font-mono uppercase text-gray-500 mt-1">Always Open</div>
+      </div>
+      <div class="bg-white brutal-border shadow-brutal rounded-2xl px-6 py-4 text-center">
+        <div class="text-3xl font-extrabold" style="color:#008ba3">100%</div>
+        <div class="text-xs font-mono uppercase text-gray-500 mt-1">Verified Staff</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN GRID -->
+  <main class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-8 mb-20">
+    <!-- Quality card -->
+    <div class="md:col-span-7 bg-white brutal-border shadow-brutal-lg p-8 sm:p-10 flex flex-col justify-between">
+      <div>
+        <div class="flex flex-wrap justify-between font-mono text-xs uppercase tracking-widest text-gray-400 mb-6 gap-2">
+          <span>Quality Index</span><span>4.9 / 5.0 — 49 Verified Reviews</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-10">
+          Exceptional cleanliness with zero "hospital smells."
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 brutal-border">
+        <div class="p-6 text-center border-r-2 border-b-2 border-dark">
+          <div class="text-3xl mb-2">🩺</div><p class="font-bold text-sm">Compassionate Care</p>
+        </div>
+        <div class="p-6 text-center border-b-2 border-dark">
+          <div class="text-3xl mb-2">✨</div><p class="font-bold text-sm">Spotless Facilities</p>
+        </div>
+        <div class="p-6 text-center border-r-2 border-dark">
+          <div class="text-3xl mb-2">👩‍⚕️</div><p class="font-bold text-sm">Top-Notch Nurses</p>
+        </div>
+        <div class="p-6 text-center">
+          <div class="text-3xl mb-2">🔬</div><p class="font-bold text-sm">Modern Equipment</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="md:col-span-5 flex flex-col gap-8">
+      <div class="brutal-border shadow-brutal-lg p-8" style="background:#004b98">
+        <div class="font-mono text-xs uppercase tracking-widest mb-4 pb-4 border-b" style="color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.2)">Location / Nigeria</div>
+        <address class="not-italic text-2xl font-extrabold leading-tight mb-3 text-white">
+          1st Ave, N Close,<br/>Festac Town,<br/>Lagos 102102
+        </address>
+        <div class="font-mono text-xs mb-4" style="color:rgba(255,255,255,.5)">Plus Code · F7GR+4Q LAGOS</div>
+        <a href="https://maps.google.com/?q=Sirona+Hospital+Festac+Town+Lagos" target="_blank" rel="noopener"
+           class="inline-block bg-white brutal-border rounded-xl px-4 py-2 text-xs font-bold btn-brutal shadow-brutal transition-all"
+           style="color:#004b98">View on Map ↗</a>
+      </div>
+      <div class="bg-white brutal-border shadow-brutal-lg p-6 flex items-center justify-between gap-4">
+        <div class="font-mono text-xs uppercase text-gray-400">Call Us Anytime</div>
+        <a href="tel:09164354102" class="text-xl sm:text-2xl font-extrabold hover:underline" style="color:#004b98">0916 435 4102</a>
+      </div>
+      <div class="brutal-border shadow-brutal-lg p-8 grow" style="background:#1e8449">
+        <div class="font-mono text-xs uppercase tracking-widest pb-4 mb-6 border-b" style="color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.2)">Mission</div>
+        <p class="text-xl sm:text-2xl font-bold text-white leading-snug">
+          We've built an atmosphere that welcomes you like home, managed by world-class medical professionals.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- FACILITIES / CLINIC IMAGE -->
+  <section id="facilities" class="max-w-7xl mx-auto px-4 mb-20">
+    <div class="brutal-border shadow-brutal-lg bg-white overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="relative min-h-64 sm:min-h-96">
+          <img src="images/insideImage.jfif" alt="Inside Sirona Hospital"
+               class="absolute inset-0 w-full h-full object-cover"
+               onerror="this.parentElement.style.background='#e2f0f7';this.style.display='none'"/>
+          <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to right,rgba(0,0,0,.3),transparent)"></div>
+          <div class="absolute bottom-4 left-4 text-white brutal-border rounded-xl px-4 py-2 text-xs font-bold" style="background:#00a859">Our Clinic</div>
+        </div>
+        <div class="p-8 sm:p-12 flex flex-col justify-center">
+          <div class="font-mono text-xs uppercase tracking-widest text-gray-400 mb-4">Facilities</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-6">A space designed for your comfort &amp; recovery.</h2>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 font-semibold"><span class="w-3 h-3 rounded-full shrink-0" style="background:#004b98"></span>State-of-the-art diagnostic lab</li>
+            <li class="flex items-center gap-3 font-semibold"><span class="w-3 h-3 rounded-full shrink-0" style="background:#1e8449"></span>Private consultation rooms</li>
+            <li class="flex items-center gap-3 font-semibold"><span class="w-3 h-3 rounded-full shrink-0" style="background:#008ba3"></span>24-hour emergency ward</li>
+            <li class="flex items-center gap-3 font-semibold"><span class="w-3 h-3 rounded-full shrink-0" style="background:#00a859"></span>Maternal &amp; child health unit</li>
+          </ul>
+          <button onclick="openModal()"
+            class="text-white brutal-border shadow-brutal rounded-2xl px-8 py-4 font-bold text-base btn-brutal transition-all self-start"
+            style="background:#004b98">Book a Visit →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section id="doctors" class="max-w-7xl mx-auto px-4 mb-20">
+    <div class="font-mono text-xs uppercase tracking-widest text-gray-400 mb-8 text-center">Our Specialists</div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="bg-white brutal-border shadow-brutal p-6 text-center">
+        <div class="w-16 h-16 rounded-full brutal-border mx-auto mb-4 flex items-center justify-center text-2xl" style="background:#e8f0fb">👨‍⚕️</div>
+        <div class="font-bold text-sm">Dr. Emeka Okafor</div>
+        <div class="text-xs text-gray-500 font-mono mt-1">General Medicine</div>
+      </div>
+      <div class="bg-white brutal-border shadow-brutal p-6 text-center">
+        <div class="w-16 h-16 rounded-full brutal-border mx-auto mb-4 flex items-center justify-center text-2xl" style="background:#e8f5ee">👩‍⚕️</div>
+        <div class="font-bold text-sm">Dr. Amaka Nwosu</div>
+        <div class="text-xs text-gray-500 font-mono mt-1">Paediatrics</div>
+      </div>
+      <div class="bg-white brutal-border shadow-brutal p-6 text-center">
+        <div class="w-16 h-16 rounded-full brutal-border mx-auto mb-4 flex items-center justify-center text-2xl" style="background:#e0f3f7">👨‍⚕️</div>
+        <div class="font-bold text-sm">Dr. Tunde Adeyemi</div>
+        <div class="text-xs text-gray-500 font-mono mt-1">Surgery</div>
+      </div>
+      <div class="bg-white brutal-border shadow-brutal p-6 text-center">
+        <div class="w-16 h-16 rounded-full brutal-border mx-auto mb-4 flex items-center justify-center text-2xl" style="background:#e0f7ec">👩‍⚕️</div>
+        <div class="font-bold text-sm">Dr. Chioma Eze</div>
+        <div class="text-xs text-gray-500 font-mono mt-1">Gynaecology</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-20">
+    <div class="bg-white brutal-border p-8 rounded-3xl flex flex-col justify-between min-h-48">
+      <p class="font-semibold text-lg leading-relaxed">"The environment is exceptionally clean. None of that typical hospital smell. Truly top-notch professionals."</p>
+      <div class="mt-6"><span class="text-white inline-flex items-center px-4 py-1 rounded-full text-xs font-bold" style="background:#004b98">★★★★★ Verified</span></div>
+    </div>
+    <div class="bg-white brutal-border p-8 rounded-3xl flex flex-col justify-between min-h-48">
+      <p class="font-semibold text-lg leading-relaxed">"Warm, welcoming atmosphere. The doctors and nurses are incredibly professional and compassionate."</p>
+      <div class="mt-6"><span class="text-white inline-flex items-center px-4 py-1 rounded-full text-xs font-bold" style="background:#1e8449">★★★★★ Verified</span></div>
+    </div>
+    <div class="bg-white brutal-border p-8 rounded-3xl flex flex-col justify-between min-h-48">
+      <p class="font-semibold text-lg leading-relaxed">"The attention to detail here is unmatched in Lagos. Neat environment and very caring staff."</p>
+      <div class="mt-6"><span class="text-white inline-flex items-center px-4 py-1 rounded-full text-xs font-bold" style="background:#008ba3">★★★★★ Verified</span></div>
+    </div>
+  </section>
+
+  <!-- BOOK CTA STRIP -->
+  <section id="book" class="max-w-7xl mx-auto px-4 mb-20">
+    <div class="brutal-border shadow-brutal-lg p-10 sm:p-14 flex flex-col sm:flex-row items-center justify-between gap-8" style="background:#004b98">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest mb-2" style="color:rgba(255,255,255,.6)">Ready to Visit?</div>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Book your appointment<br/>in under 2 minutes.</h3>
+      </div>
+      <button onclick="openModal()"
+        class="text-white brutal-border shadow-brutal rounded-2xl px-10 py-5 font-bold text-lg btn-brutal transition-all shrink-0"
+        style="background:#00a859">Book Now →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="max-w-7xl mx-auto px-4 pb-16">
+    <div class="border-t-2 border-dark pt-12">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
+        <div>
+          <img src="images/sironaLogo.png" alt="Sirona" class="h-12 mb-4 object-contain" onerror="this.style.display='none'"/>
+          <h2 class="text-5xl sm:text-7xl font-extrabold tracking-tighter" style="color:#004b98">SIRONA.</h2>
+          <div class="font-mono text-xs uppercase tracking-widest text-gray-400 mt-2">Established 2024 · Festac Town, Lagos</div>
+        </div>
+        <div class="flex flex-col sm:items-end gap-4">
+          <div class="flex flex-wrap gap-3">
+            <a href="tel:09164354102"
+               class="bg-white brutal-border shadow-brutal rounded-xl px-5 py-3 font-bold text-sm btn-brutal transition-all">📞 Call Us</a>
+            <button onclick="openModal()"
+               class="text-white brutal-border shadow-brutal rounded-xl px-5 py-3 font-bold text-sm btn-brutal transition-all"
+               style="background:#1e8449">📅 Book Appointment</button>
+          </div>
+          <p class="text-xs text-gray-400 font-medium">© Sirona Hospital Ltd. All Rights Reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPOINTMENT MODAL -->
+  <div id="appt-modal"
+       class="fixed inset-0 z-50 items-start justify-center p-4 overflow-y-auto"
+       style="background:rgba(0,0,0,.6);backdrop-filter:blur(4px)"
+       role="dialog" aria-modal="true" aria-labelledby="modal-title"
+       onclick="if(event.target===this)closeModal()">
+
+    <div class="bg-cream brutal-border shadow-brutal-lg w-full max-w-2xl mx-auto mt-8 mb-8 rounded-2xl overflow-hidden" style="background:#f4f8fb">
+
+      <!-- Modal header -->
+      <div class="p-6 sm:p-8 flex items-center justify-between" style="background:#004b98">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest mb-1" style="color:rgba(255,255,255,.6)">Sirona Hospital</div>
+          <h2 id="modal-title" class="text-2xl font-extrabold text-white">Book an Appointment</h2>
+        </div>
+        <button onclick="closeModal()" aria-label="Close"
+          class="w-10 h-10 rounded-full flex items-center justify-center transition-colors text-white font-bold text-lg"
+          style="background:rgba(255,255,255,.2)">✕</button>
+      </div>
+
+      <!-- Form -->
+      <form id="appt-form" onsubmit="submitAppointment(event)" class="p-6 sm:p-8 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1" for="f-name">Full Name *</label>
+            <input id="f-name" name="name" type="text" required placeholder="e.g. Amaka Obi"
+              class="form-field w-full brutal-border rounded-xl px-4 py-3 bg-white font-semibold focus:ring-0 transition-all"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1" for="f-phone">Phone Number *</label>
+            <input id="f-phone" name="phone" type="tel" required placeholder="0800 000 0000"
+              class="form-field w-full brutal-border rounded-xl px-4 py-3 bg-white font-semibold focus:ring-0 transition-all"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1" for="f-email">Email Address *</label>
+          <input id="f-email" name="email" type="email" required placeholder="you@example.com"
+            class="form-field w-full brutal-border rounded-xl px-4 py-3 bg-white font-semibold focus:ring-0 transition-all"/>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1" for="f-date">Preferred Date *</label>
+            <input id="f-date" name="date" type="date" required
+              class="form-field w-full brutal-border rounded-xl px-4 py-3 bg-white font-semibold focus:ring-0 transition-all"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1" for="f-time">Time Slot *</label>
+            <select id="f-time" name="time" required
+              class="form-field w-full brutal-border rounded-xl px-4 py-3 bg-white font-semibold focus:ring-0 transition-all">
+              <option value="" disabled selected>Select a time</option>
+              <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option>
+              <option>11:00 AM</option><option>12:00 PM</option><option>2:00 PM</option>
+              <option>3:00 PM</option><option>4:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1" for="f-dept">Department *</label>
+          <select id="f-dept" name="department" required
+            class="form-field w-full brutal-border rounded-xl px-4 py-3 bg-white font-semibold focus:ring-0 transition-all">
+            <option value="" disabled selected>Select department</option>
+            <option>General Medicine</option><option>Paediatrics</option><option>Surgery</option>
+            <option>Gynaecology &amp; Obstetrics</option><option>Emergency &amp; Trauma</option>
+            <option>Laboratory &amp; Diagnostics</option><option>Physiotherapy</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-1" for="f-notes">Additional Notes</label>
+          <textarea id="f-notes" name="notes" rows="3" placeholder="Describe your symptoms or reason for visit..."
+            class="form-field w-full brutal-border rounded-xl px-4 py-3 bg-white font-semibold focus:ring-0 transition-all resize-none"></textarea>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button type="submit"
+            class="flex-1 text-white brutal-border shadow-brutal rounded-2xl px-6 py-4 font-bold text-base btn-brutal transition-all flex items-center justify-center gap-2"
+            style="background:#004b98">✉️ Send via Email</button>
+          <button type="button" onclick="addToGoogleCalendar()"
+            class="flex-1 text-white brutal-border shadow-brutal rounded-2xl px-6 py-4 font-bold text-base btn-brutal transition-all flex items-center justify-center gap-2"
+            style="background:#1e8449">📅 Add to Google Calendar</button>
+        </div>
+        <p class="text-xs text-gray-400 text-center font-mono">By submitting you agree our team may contact you to confirm your booking.</p>
+      </form>
+
+      <!-- Success -->
+      <div id="appt-success" class="hidden p-8 sm:p-12 text-center">
+        <div class="text-6xl mb-4">🎉</div>
+        <h3 class="text-2xl font-extrabold mb-2" style="color:#1e8449">You're Booked!</h3>
+        <p class="text-gray-600 font-semibold mb-6">Your appointment request has been sent. We'll confirm shortly via email or phone.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="addToGoogleCalendar()"
+            class="text-white brutal-border shadow-brutal rounded-2xl px-6 py-3 font-bold btn-brutal transition-all"
+            style="background:#1e8449">📅 Add to Google Calendar</button>
+          <button onclick="closeModal()"
+            class="bg-white brutal-border shadow-brutal rounded-2xl px-6 py-3 font-bold btn-brutal transition-all">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(){
+      const m=document.getElementById('appt-modal');
+      m.classList.add('open');
+      document.body.style.overflow='hidden';
+      const today=new Date().toISOString().split('T')[0];
+      document.getElementById('f-date').min=today;
+    }
+    function closeModal(){
+      document.getElementById('appt-modal').classList.remove('open');
+      document.body.style.overflow='';
+      // reset form state
+      document.getElementById('appt-form').classList.remove('hidden');
+      document.getElementById('appt-success').classList.add('hidden');
+    }
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+    function getForm(){
+      return{
+        name:document.getElementById('f-name').value.trim(),
+        phone:document.getElementById('f-phone').value.trim(),
+        email:document.getElementById('f-email').value.trim(),
+        date:document.getElementById('f-date').value,
+        time:document.getElementById('f-time').value,
+        department:document.getElementById('f-dept').value,
+        notes:document.getElementById('f-notes').value.trim(),
+      };
+    }
+
+    function submitAppointment(e){
+      e.preventDefault();
+      const f=getForm();
+      const subject=encodeURIComponent('Appointment Request – '+f.name);
+      const body=encodeURIComponent(
+        'New Appointment Request\n'+'='.repeat(30)+'\n'+
+        'Name        : '+f.name+'\n'+
+        'Phone       : '+f.phone+'\n'+
+        'Email       : '+f.email+'\n'+
+        'Date        : '+f.date+'\n'+
+        'Time        : '+f.time+'\n'+
+        'Department  : '+f.department+'\n'+
+        'Notes       : '+(f.notes||'None')+'\n'+
+        '='.repeat(30)+'\n'+
+        'Sent via Sirona Hospital website.'
+      );
+      window.location.href='mailto:appointments@sironahospital.com?subject='+subject+'&body='+body;
+      setTimeout(()=>{
+        document.getElementById('appt-form').classList.add('hidden');
+        document.getElementById('appt-success').classList.remove('hidden');
+      },600);
+    }
+
+    function addToGoogleCalendar(){
+      const f=getForm();
+      if(!f.date||!f.time){alert('Please fill in your preferred date and time first.');return;}
+      const start=parseDateToGCal(f.date,f.time);
+      const endDt=parseLocalDate(f.date,f.time);
+      endDt.setHours(endDt.getHours()+1);
+      const end=toGCalFmt(endDt);
+      const title=encodeURIComponent('Appointment at Sirona Hospital – '+(f.department||'General'));
+      const details=encodeURIComponent('Patient: '+f.name+'\nPhone: '+f.phone+'\nDept: '+f.department+'\nNotes: '+(f.notes||'N/A'));
+      const loc=encodeURIComponent('Sirona Hospital, 1st Ave N Close, Festac Town, Lagos 102102');
+      window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+title+'&dates='+start+'/'+end+'&details='+details+'&location='+loc,'_blank','noopener,noreferrer');
+    }
+
+    function parseLocalDate(date,time){
+      // time: "9:00 AM"
+      const parts=time.split(' ');
+      const [hStr,mStr]=parts[0].split(':');
+      let h=parseInt(hStr,10),m=parseInt(mStr,10);
+      if(parts[1]==='PM'&&h!==12)h+=12;
+      if(parts[1]==='AM'&&h===12)h=0;
+      const [y,mo,d]=date.split('-').map(Number);
+      return new Date(y,mo-1,d,h,m,0);
+    }
+    function toGCalFmt(dt){
+      const p=n=>String(n).padStart(2,'0');
+      return dt.getFullYear()+p(dt.getMonth()+1)+p(dt.getDate())+'T'+p(dt.getHours())+p(dt.getMinutes())+'00';
+    }
+    function parseDateToGCal(date,time){return toGCalFmt(parseLocalDate(date,time));}
+  </script>
+</body>
+</html>
